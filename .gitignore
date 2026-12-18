@@ -1,4 +1,50 @@
 # ==========================================
+# ROS 2 / colcon build artifacts
+# ==========================================
+build/
+install/
+log/
+
+# C / C++ compiled files and CMake cache
+*.o
+*.so
+*.a
+*.out
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Python bytecode and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ROS bag recordings (optional, remove if tracking small test bags)
+*.bag
+*.db3
+*.mcap
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.#*
+CMakeLists.txt.user
+qtcreator-*
+*.user
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+
+# ==========================================
 # C++ & Build Systems (CMake, Make, etc.)
 # ==========================================
 # Prerequisites

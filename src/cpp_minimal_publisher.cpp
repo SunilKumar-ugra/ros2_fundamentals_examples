@@ -16,8 +16,8 @@
  *   String message
  *   /cpp_example_topic - std_msgs/String
  * -------
- * @author Addison Sears-Collins
- * @date November 5, 2024
+ * @author Sunil Kumar
+ * @date December 18, 2026
  */
 #include "rclcpp/rclcpp.hpp" //ROS2 c++ client library 
 #include "std_msgs/msg/string.hpp" // Standard message type for string
@@ -80,6 +80,8 @@ class MinimalCppPublisher : public rclcpp::Node
  * Initializes the ROS 2 system and runs the minimal_cpp_publisher node.
  * It keeps the node alive until it is manually terminated.
  */
+
+#ifndef TESTING_EXCLUDE_MAIN
 int main(int argc, char * argv[])
 {
     rclcpp::init(argc,argv); // Initialize ROS 2.
@@ -89,3 +91,4 @@ int main(int argc, char * argv[])
     rclcpp::shutdown(); // Shutdown ROS 2 upon node termination.
     return 0;           // End of program.
 }
+#endif

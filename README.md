@@ -66,7 +66,7 @@ mkdir -p ros_ws/src
 Clone the repository 
 ```bash
 cd ros_ws/src 
-git clone 
+git clone https://github.com/SunilKumar-ugra/ros2_fundamentals_examples.git
 ```
 Build the ros2 project
 ```bash

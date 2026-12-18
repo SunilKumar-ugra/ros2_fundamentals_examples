@@ -15,8 +15,8 @@
  * Publishing Topics:
  *   None
  * -------
- * @author Addison Sears-Collins
- * @date November 5, 2024
+ * @author Sunil Kumar
+ * @date December 18, 2026
  */
  
 #include "rclcpp/rclcpp.hpp" // ROS 2 C++ client library

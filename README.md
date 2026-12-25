@@ -136,7 +136,7 @@ Type <code>“ros2_fundamentals_examples”</code> to create a new folder for ou
 ```bash
 mkdir -p ros2_fundamentals_examples
 ```
-py_minimal_publisher.py
+Copy this to py_minimal_publisher.py
 ```bash
 #! /usr/bin/env python3
  
@@ -489,7 +489,116 @@ cd ~/ros2_ws && code .
 ```bash 
 touch src/youtube/ros2_fundamentals_examples/src/cpp_minimal_publisher.cpp
 ```
-
+Copy this to cpp_minimal_publisher.cpp
+```bash
+/**
+ * @file cpp_minimal_publisher.cpp
+ * @brief Demonstrates publishing string messages to a ROS 2 topic.
+ *
+ * Description: Demonstrates the basics of publishing messages within
+ * the ROS 2 framework.
+ *
+ * The core functionality of this publisher is to repeatedly send out
+ * string messages at a fixed frequency.
+ *
+ * -------
+ * Subscription Topics:
+ *   None
+ * -------
+ * Publishing Topics:
+ *   String message
+ *   /cpp_example_topic - std_msgs/String
+ * -------
+ * @author Sunil Kumar
+ * @date December 25, 2026
+ */
+ 
+#include "rclcpp/rclcpp.hpp" // ROS 2 C++ client library
+#include "std_msgs/msg/string.hpp" // Standard message type for strings
+ 
+using namespace std::chrono_literals; // Handles time duration
+ 
+/**
+ * @class MinimalCppPublisher
+ * @brief Defines a minimal ROS 2 publisher node.
+ *
+ * This class inherits from rclcpp::Node and demonstrates creating a
+ * publisher, publishing messages, and using a timer callback in ROS 2.
+ */
+class MinimalCppPublisher : public rclcpp::Node
+{
+public:
+    /**
+     * @brief Constructs a MinimalCppPublisher node.
+     *
+     * Sets up a publisher for 'std_msgs::msg::String' messages on
+     * the "/cpp_example_topic" topic and initializes a timer to call
+     * the timerCallback method.
+     */
+    MinimalCppPublisher() : Node("minimal_cpp_publisher"), count_(0)
+    {
+        // Create a publisher object for sending string messages
+        // with a queue size of 10.
+        publisher_ = create_publisher<std_msgs::msg::String>(
+          "/cpp_example_topic", 10);
+ 
+        // Set up a timer to call the timerCallback function
+        timer_ = create_wall_timer(500ms,
+          std::bind(&MinimalCppPublisher::timerCallback, this));
+ 
+        RCLCPP_INFO(get_logger(), "Publishing at 2 Hz");
+    }
+ 
+    /**
+     * @brief Timer callback function.
+     *
+     * This method is called at a fixed interval.
+     * It publishes a string message
+     * containing "Hello World" followed by a sequence number.
+     *
+     *  @return void
+     */
+    void timerCallback()
+    {
+        // Create a new String message object.
+        auto message = std_msgs::msg::String();
+        message.data = "Hello World! " +  std::to_string(count_++);
+ 
+        // Publish the message
+        publisher_->publish(message);
+    }
+ 
+private:
+  // Member variables
+  size_t count_;  // Keep track of the number of messages published
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr
+    publisher_;  // The publisher object
+  rclcpp::TimerBase::SharedPtr timer_;  // Timer
+};
+ 
+/**
+ * @brief Main function.
+ *
+ * Initializes the ROS 2 system and runs the minimal_cpp_publisher node.
+ * It keeps the node alive until it is manually terminated.
+ */
+int main(int argc, char * argv[])
+{
+ 
+  // Initialize ROS 2.
+  rclcpp::init(argc, argv);
+ 
+  // Create an instance of the MinimalCppPublisher node and keep it running.
+  auto minimal_cpp_publisher_node = std::make_shared<MinimalCppPublisher>();
+  rclcpp::spin(minimal_cpp_publisher_node);
+ 
+  // Shutdown ROS 2 upon node termination.
+  rclcpp::shutdown();
+ 
+  // End of program.
+  return 0;
+}
+```
 ## Configure CMakeLists.txt
 add this or uncomment it
 ```
@@ -508,8 +617,10 @@ install(
 )
 ```
 ## Configure package.xml
+add this to package.xml
+```
  <buildtool_depend>ament_cmake</buildtool_depend>
-
+```
 
 ## Build the Workspace
 To build the workspace, open a terminal window, and type:
@@ -544,6 +655,91 @@ cd ~/ros2_ws && code .
 create file py_minimal_subscriber.py
 ```bash
 touch youtube/src/ros2_fundamentals_examples/ros2_fundamentals_examples/py_minimal_subscriber.py
+```
+
+Copy this to py_minimal_subscriber.py
+```bash
+#! /usr/bin/env python3
+
+"""
+Description:
+    This ROS 2 node subscribes to "Hello World" messages on a topic.
+    It demonstrates basic ROS concepts such as node creation and subscribing.
+-------
+Publishing Topics:
+    None
+-------
+Subscription Topics:
+    The channel containing the "Hello World" messages
+    /py_example_topic - std_msgs/String
+-------
+Author: Sunil Kumar
+Date: December 25, 2026
+"""
+
+import rclpy  # Import the ROS 2 client library for Python
+from rclpy.node import Node  # Import the Node class for creating ROS 2 nodes
+ 
+from std_msgs.msg import String  # Import the String message type
+ 
+ 
+class MinimalPySubscriber(Node):
+    """Create Minimal Subscriber node.
+ 
+    """
+ 
+    def __init__(self):
+        """ Create a custom node class for subscribing
+ 
+        """
+ 
+        # Initialize the node with a name
+        super().__init__('minimal_py_subscriber')
+ 
+        # Creates a subscriber
+        self.subscriber_1 = self.create_subscription(
+            String,
+            '/py_example_topic',
+            self.listener_callback,
+            10)
+ 
+    def listener_callback(self, msg):
+        """Call this function every time a new message is published on
+            the topic.
+ 
+        """
+        # Log a message indicating that the message has been published
+        self.get_logger().info(f'I heard: "{msg.data}"')
+ 
+ 
+def main(args=None):
+    """Main function to start the ROS 2 node.
+ 
+    Args:
+        args (List, optional): Command-line arguments. Defaults to None.
+    """
+ 
+    # Initialize ROS 2 communication
+    rclpy.init(args=args)
+ 
+    # Create an instance of the MinimalPySubscriber node
+    minimal_py_subscriber = MinimalPySubscriber()
+ 
+    # Keep the node running and processing events.
+    rclpy.spin(minimal_py_subscriber)
+ 
+    # Destroy the node explicitly
+    # (optional - otherwise it will be done automatically
+    # when the garbage collector destroys the node object)
+    minimal_py_subscriber.destroy_node()
+ 
+    # Shutdown ROS 2 communication
+    rclpy.shutdown()
+ 
+ 
+if __name__ == '__main__':
+    # Execute the main function if the script is run directly
+    main()
 ```
 
 ## Configure CMakeLists.txt
@@ -663,6 +859,111 @@ cd ~/ros2_ws && code .\
 ```bash
 touch src/youtube/ros2_fundamentals_examples/src/cpp_minimal_subscriber.cpp
 ```
+Copy this to cpp_minimal_subscriber.cpp
+```bash
+/**
+ * @file cpp_minimal_subscriber.cpp
+ * @brief Demonstrates subscribing to string messages on a ROS 2 topic.
+ *
+ * Description: Demonstrates the basics of subscribing to messages within
+ *   the ROS 2 framework. The core functionality of this subscriber is to
+ *   display output to the terminal window when a message is received over
+ *   a topic.
+ *
+ * -------
+ * Subscription Topics:
+ *   String message
+ *   /cpp_example_topic - std_msgs/String
+ * -------
+ * Publishing Topics:
+ *   None
+ * -------
+ * @author Sunil Kumar
+ * @date December 25, 2026
+ */
+ 
+#include "rclcpp/rclcpp.hpp" // ROS 2 C++ client library
+#include "std_msgs/msg/string.hpp" // Handle tring messages
+using std::placeholders::_1; // Placeholder for callback function argument
+ 
+/**
+ * @class MinimalCppSubscriber
+ * @brief Defines a minimal ROS 2 subscriber node.
+ *
+ * This class inherits from rclcpp::Node and
+ * demonstrates creating a subscriber and
+ * subscribing to messages.
+ */
+class MinimalCppSubscriber : public rclcpp::Node
+{
+public:
+    /**
+     * @brief Constructs a MinimalCppSubscriber node.
+     *
+     * Sets up a subscriber for 'std_msgs::msg::String' messages
+     * on the "/cpp_example_topic" topic.
+     */
+    MinimalCppSubscriber() : Node("minimal_cpp_subscriber")
+    {
+        // Create a subscriber object for listening to string messages on
+        // with a queue size of 10.
+        subscriber_ = create_subscription<std_msgs::msg::String>
+        (
+            "/cpp_example_topic",
+            10,
+            std::bind(
+                &MinimalCppSubscriber::topicCallback,
+                this,
+                _1
+            )
+        );
+    }
+ 
+    /**
+     * @brief This function runs every time a message is received on the topic.
+     *
+     * This is the callback function of the subscriber. It publishes a
+     * string message every time a message is received on the topic.
+     *
+     * @param msg The string message received on the topic
+     * @return void
+     */
+    void topicCallback(const std_msgs::msg::String &msg) const
+    {
+        // Write a message every time a new message is received on the topic.
+        RCLCPP_INFO_STREAM(get_logger(), "I heard: " << msg.data.c_str());
+ 
+    }
+ 
+private:
+    // Member variables.
+    rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscriber_;
+};
+ 
+/**
+ * @brief Main function.
+ *
+ * Initializes the ROS 2 system and runs the minimal_cpp_subscriber node.
+ * It keeps the node alive until it is manually terminated.
+ */
+int main(int argc, char * argv[])
+{
+ 
+  // Initialize ROS 2.
+  rclcpp::init(argc, argv);
+ 
+  // Create an instance of the MinimalCppSubscriber node and keep it running.
+  auto minimal_cpp_subscriber_node = std::make_shared<MinimalCppSubscriber>();
+  rclcpp::spin(minimal_cpp_subscriber_node);
+ 
+  // Shutdown ROS 2 upon node termination.
+  rclcpp::shutdown();
+ 
+  // End of program.
+  return 0;
+}
+```
+
 
 ## Configure CMakeLists.txt
 add this or uncomment this 

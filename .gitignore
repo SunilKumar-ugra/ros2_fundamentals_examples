@@ -1,0 +1,21 @@
+# ROS 2 build artifacts
+build/
+install/
+log/
+command_used.md
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C++
+cmake-build-debug/
+.vscode/
+*.swp
+*~
+
+# Colcon
+COLCON_IGNORE
+
+
+command_used.txt

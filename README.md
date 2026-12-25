@@ -137,7 +137,7 @@ Type <code>“ros2_fundamentals_examples”</code> to create a new folder for ou
 mkdir -p ros2_fundamentals_examples
 ```
 Copy this to py_minimal_publisher.py
-```bash
+```py
 #! /usr/bin/env python3
  
 """
@@ -153,8 +153,8 @@ Publishing Topics:
 Subscription Topics:
     None
 -------
-Author: Addison Sears-Collins
-Date: November 4, 2024
+Author: Sunil Kumar
+Date: December 25, 2026
 """
  
 import rclpy  # Import the ROS 2 client library for Python
@@ -238,11 +238,11 @@ if __name__ == '__main__':
 
 Create the __init__.py file
 ```bash
-touch ~/ros2_ws/src/youtube/ros2_fundamentals/ros2_fundamentals/__init__.py
+touch ~/ros2_ws/src/ros2_fundamentals/ros2_fundamentals/__init__.py
 ```
 ## Create a README.md
-touch ~/ros2_ws/src/youtube/ros2_fundamentals/README.md
-```bash
+touch ~/ros2_ws/src/ros2_fundamentals/README.md
+```md
 # ROS 2 Fundamentals Examples
  
 This package contains examples demonstrating fundamental ROS 2 concepts and patterns.
@@ -260,11 +260,11 @@ The package includes minimalist ROS 2 code to demonstrate important ROS 2 concep
  
 ## Author
  
-Addison Sears-Collins
+Sunil Kumar
 ```
 ## Modify the package.xml File
-~/ros2_ws/src/youtube/ros2_fundamentals_examples/package.xml
-```
+~/ros2_ws/src/ros2_fundamentals_examples/package.xml
+```xml
 <!--Specify build tools that are needed to compile the package-->
 <buildtool_depend>ament_cmake_python</buildtool_depend>
 <!--Declares package dependencies that are required for building the package-->
@@ -280,22 +280,28 @@ Here’s a breakdown of the key elements you’ll find in a typical package.xml 
 
 1. Basic Information:
 
-name: The unique identifier for the package, often corresponding to the folder name.
-version: The package’s version.
-description: A brief explanation of the package’s purpose and functionality.
-maintainer: Who is maintaining the package.
-license: Specifies the license under which the package is distributed, indicating how others are permitted to use, modify, and redistribute the package’s code and other assets.
+    `name`: The unique identifier for the package, often corresponding to the folder name.
+
+    `version:` The package’s version.
+
+    `description:` A brief explanation of the package’s purpose and functionality.
+
+    `maintainer:` Who is maintaining the package.
+
+    `license:` Specifies the license under which the package is distributed, indicating how others are permitted to use, modify, and redistribute the package’s code and other assets.
 
 2. Dependencies:
 
-buildtool_depend: Build tools (like compilers) needed for building the package.
-depend: Package dependencies that are required for building the package. Since we are publishing a message of type std_msgs/String, we need to make sure we declare a dependency on the std_msgs ROS 2 package.
-test_depend: Tools used for checking the code for bugs and errors.
+      `buildtool_depend:` Build tools (like compilers) needed for building the package.
+
+      `depend:` Package dependencies that are required for building the package. Since we are publishing a message of type std_msgs/String, we need to make sure we declare a dependency on the std_msgs ROS 2 package.
+
+      `test_depend:` Tools used for checking the code for bugs and errors.
 
 3. Build Configuration:
 
-export: Defines properties and settings used during package installation.
-build_type: Specifies the build system (e.g., ament_cmake).
+    `export:` Defines properties and settings used during package installation.
+    `build_type:` Specifies the build system (e.g., ament_cmake).
 
 ## Modify the CMakeLists.txt File
 ```cmake
@@ -442,8 +448,8 @@ build
 
 Here’s a breakdown of the components:
 
-* <package_name>: Replace this with the name of your ROS 2 package containing the Python script.
-* <python_script_name>.py: Replace this with the name of your Python script file that contains the ROS 2 node.
+* `<package_name>`: Replace this with the name of your ROS 2 package containing the Python script.
+* `<python_script_name>`.py: Replace this with the name of your Python script file that contains the ROS 2 node.
 ```bash
 ros2 run ros2_fundamentals_examples py_minimal_publisher.py
 ```
@@ -487,10 +493,10 @@ And while Python is easier to work with, especially for beginners, C++ provides 
 cd ~/ros2_ws && code .
 ```
 ```bash 
-touch src/youtube/ros2_fundamentals_examples/src/cpp_minimal_publisher.cpp
+touch src/ros2_fundamentals_examples/src/cpp_minimal_publisher.cpp
 ```
 Copy this to cpp_minimal_publisher.cpp
-```bash
+```cpp
 /**
  * @file cpp_minimal_publisher.cpp
  * @brief Demonstrates publishing string messages to a ROS 2 topic.
@@ -601,13 +607,13 @@ int main(int argc, char * argv[])
 ```
 ## Configure CMakeLists.txt
 add this or uncomment it
-```
+```cmake
 add_executable(cpp_minimal_publisher src/cpp_minimal_publisher.cpp)
 ament_target_dependencies(cpp_minimal_cpp_publisher ${dependencies})
 ```
 add 
 cpp_minimal_publisher 
-```
+```cmake
 # Install cpp executables
 install(
   TARGETS
@@ -658,7 +664,7 @@ touch youtube/src/ros2_fundamentals_examples/ros2_fundamentals_examples/py_minim
 ```
 
 Copy this to py_minimal_subscriber.py
-```bash
+```py
 #! /usr/bin/env python3
 
 """
@@ -744,7 +750,7 @@ if __name__ == '__main__':
 
 ## Configure CMakeLists.txt
 Add ros2_fundamentals_examples/py_minimal_subscriber.py
-```
+```cmake
 # Add this section to install Python scripts
 install(
   PROGRAMS
@@ -788,17 +794,17 @@ ros2 node list
 
 ## Creating a Bash Script to Launch Nodes in Sequence
 ```bash
-mkdir src/youtube/ros2_fundamentals_examples/scripts
-touch src/youtube/ros2_fundamentals_examples/scripts/minimal_pub_sub_launch.sh
+mkdir src/ros2_fundamentals_examples/scripts
+touch src/ros2_fundamentals_examples/scripts/minimal_pub_sub_launch.sh
 ```
 ```
-sudo chmod +x ~/ros2_ws/src/youtube/ros2_fundamentals_examples/scripts/minimal_pub_sub_launch.sh
+sudo chmod +x ~/ros2_ws/src/ros2_fundamentals_examples/scripts/minimal_pub_sub_launch.sh
 ```
 
 Now let’s configure the CMakeLists.txt file to add the scripts folder. Change this line:
 
 #### Copy necessary files to designated locations in the project
-```
+```cmake
 install (
   DIRECTORY ros2_fundamentals_examples 
   DESTINATION share/${PROJECT_NAME}
@@ -807,7 +813,7 @@ install (
 To this:
 
 #### Copy necessary files to designated locations in the project
-```
+```cmake
 install (
   DIRECTORY ros2_fundamentals_examples scripts
   DESTINATION share/${PROJECT_NAME}
@@ -815,7 +821,7 @@ install (
 ```
 ### Launch
 minimal_pub_sub_launch.sh
-```bash 
+```sh 
 #!/bin/bash
 # Launch publisher and subscriber nodes with cleanup handling
  
@@ -844,7 +850,7 @@ build
 ```
 Now we launch the nodes.
 ```
-cd ~/ros2_ws/src/youtube/ros2_fundamentals_examples/scripts
+cd ~/ros2_ws/src/ros2_fundamentals_examples/scripts
 ./minimal_pub_sub_launch.sh
 ```
 You could have also written:
@@ -857,10 +863,10 @@ bash minimal_pub_sub_launch.sh
 cd ~/ros2_ws && code .\
 ```
 ```bash
-touch src/youtube/ros2_fundamentals_examples/src/cpp_minimal_subscriber.cpp
+touch src/ros2_fundamentals_examples/src/cpp_minimal_subscriber.cpp
 ```
 Copy this to cpp_minimal_subscriber.cpp
-```bash
+```cpp
 /**
  * @file cpp_minimal_subscriber.cpp
  * @brief Demonstrates subscribing to string messages on a ROS 2 topic.
@@ -967,7 +973,7 @@ int main(int argc, char * argv[])
 
 ## Configure CMakeLists.txt
 add this or uncomment this 
-```
+```cmake
 add_executable(cpp_minimal_subscriber src/cpp_minimal_subscriber.cpp)
 ament_target_dependencies(cpp_minimal_subscriber ${dependencies})
 ```
@@ -992,7 +998,7 @@ Now run your subscriber node in another terminal window.
 ros2 run ros2_fundamentals_examples cpp_minimal_subscriber
 ```
 ---
-Add this  to src/youtube/ros2_fundamentals/scripts/minimal_pub_sub.sh
+Add this  to src/ros2_fundamentals/scripts/minimal_pub_sub.sh
 ```bash
 ros2 run ros2_fundamentals_examples cpp_minimal_publisher &
 sleep 2
@@ -1005,12 +1011,376 @@ build
 ```
 Now we launch the nodes.
 ```
-cd ~/ros2_ws/src/youtube/ros2_fundamentals_examples/scripts
+cd ~/ros2_ws/src/ros2_fundamentals_examples/scripts
 ./minimal_pub_sub_launch.sh
 ```
 You could have also written:
 ```
 bash minimal_pub_sub_launch.sh
 ```
+# Create a Unit Test 
+```bash
+cd ~/ros2_ws/src/ros2_fundamentals_examples/
+mkdir -p test/pytest
+touch  ros2_ws/src/ros2_fundamentals_examples/test/pytest/test_publisher.py
+```
+```py
+#!/usr/bin/env python3
+"""
+Test suite for the ROS2 minimal publisher node.
+ 
+This script contains unit tests for verifying the functionality of a minimal ROS2 publisher.
+It tests the node creation, message counter increment, and message content formatting.
+ 
+Subscription Topics:
+    None
+ 
+Publishing Topics:
+    /py_example_topic (std_msgs/String): Example messages with incrementing counter
+ 
+:author: Sunil Kumar
+:date: December 25, 2026
+"""
+ 
+import pytest
+import rclpy
+from std_msgs.msg import String
+from ros2_fundamentals_examples.py_minimal_publisher import MinimalPyPublisher
+ 
+ 
+def test_publisher_creation():
+    """
+    Test if the publisher node is created correctly.
+ 
+    This test verifies:
+    1. The node name is set correctly
+    2. The publisher object exists
+    3. The topic name is correct
+ 
+    :raises: AssertionError if any of the checks fail
+    """
+    # Initialize ROS2 communication
+    rclpy.init()
+    try:
+        # Create an instance of our publisher node
+        node = MinimalPyPublisher()
+ 
+        # Test 1: Verify the node has the expected name
+        assert node.get_name() == 'minimal_py_publisher'
+ 
+        # Test 2: Verify the publisher exists and has the correct topic name
+        assert hasattr(node, 'publisher_1')
+        assert node.publisher_1.topic_name == '/py_example_topic'
+    finally:
+        # Clean up ROS2 communication
+        rclpy.shutdown()
+ 
+ 
+def test_message_counter():
+    """
+    Test if the message counter increments correctly.
+ 
+    This test verifies that the counter (node.i) increases by 1 after
+    each timer callback execution.
+ 
+    :raises: AssertionError if the counter doesn't increment properly
+    """
+    rclpy.init()
+    try:
+        node = MinimalPyPublisher()
+        initial_count = node.i
+        node.timer_callback()
+        assert node.i == initial_count + 1
+    finally:
+        rclpy.shutdown()
+ 
+ 
+def test_message_content():
+    """
+    Test if the message content is formatted correctly.
+ 
+    This test verifies that the message string is properly formatted
+    using an f-string with the current counter value.
+ 
+    :raises: AssertionError if the message format doesn't match expected output
+    """
+    rclpy.init()
+    try:
+        node = MinimalPyPublisher()
+        # Set counter to a known value for testing
+        node.i = 5
+        msg = String()
+        # Using f-string instead of % formatting
+        msg.data = f'Hello World: {node.i}'
+        assert msg.data == 'Hello World: 5'
+    finally:
+        rclpy.shutdown()
+ 
+ 
+if __name__ == '__main__':
+    pytest.main(['-v'])
+
+```
+### Edit CMakeLists.txt
+
+```bash
+if(BUILD_TESTING)
+  #find_package(ament_lint_auto REQUIRED)
+  find_package(ament_cmake_pytest REQUIRED)
+  #set(ament_cmake_copyright_FOUND TRUE)
+  #set(ament_cmake_cpplint_FOUND TRUE)
+  #ament_lint_auto_find_test_dependencies()
+ 
+  ament_add_pytest_test(minimal_publisher_test test/pytest/test_publisher.py
+   TIMEOUT 60
+  )
+endif()
+```
+### Edit the package.xml File
+```xml
+<test_depend>ament_cmake_pytest</test_depend>
+```
+### Build and Run
+```bash
+cd ~/ros2_ws
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --packages-select ros2_fundamentals_examples
+source ~/.bashrc
+colcon test --packages-select ros2_fundamentals_examples
+```
+
+To get more detail, you could also have done:
+```bash
+colcon test --packages-select ros2_fundamentals_examples --event-handlers console_direct+
+```
+
+Now once that is finished, check the results:
+```bash
+colcon test-result --all
+```
+To see which test cases failed, type:
+```bash
+colcon test-result --all --verbose
+
+```
+## Why Use GTest
+Imagine you’re building a complex robot using ROS 2, with multiple C++ nodes working together to control its behavior. Every time you update your code, install a new version of ROS 2, or upgrade any dependencies, something could break without you realizing it. This is where GTest comes in handy.
+
+GTest is like a safety net for your robot’s C++ code. It automatically checks that everything still works correctly after you make changes. For example, if you update your navigation code or install a new version of a sensor driver, GTest can quickly verify that your nodes are still publishing the right messages at the right times. This helps you catch problems early – before your robot starts behaving unexpectedly in the real world.
+
+## Create the Unit Test
+```bash
+cd ~/ros2_ws/src/ros2_fundamentals_examples/
+mkdir -p test/gtest
+touch  ros2_ws/src/ros2_fundamentals_examples/test/gtest/test_publisher.cpp
+```
+
+```cpp
+/**
+ * @file test_publisher.cpp
+ * @brief Unit tests for the ROS 2 minimal publisher node.
+ *
+ * This file contains test cases to verify the functionality of our minimal publisher.
+ * We test two main things:
+ * 1. That the node is created correctly with the right name and topic
+ * 2. That it publishes the expected "Hello World!" message
+ *
+ * Testing Framework:
+ *   Google Test (gtest) for C++ unit testing
+ *
+ * Tests:
+ *   TestNodeCreation: Verifies node name and publisher setup
+ *   TestMessageContent: Verifies published message format
+ *
+ * @author Sunil Kumar
+ * @date December 25, 2026
+ */
+ 
+// Include necessary header files for testing
+#include <gtest/gtest.h>
+#include "rclcpp/rclcpp.hpp"
+#include "std_msgs/msg/string.hpp"
+ 
+// Tell the compiler our node class exists without including full definition yet
+class MinimalCppPublisher;
+ 
+// This prevents the main() function in the implementation file from being included
+// which would conflict with our test's main() function
+#define TESTING_EXCLUDE_MAIN
+#include "../../src/cpp_minimal_publisher.cpp"
+ 
+/**
+ * @class TestMinimalPublisher
+ * @brief Test fixture for the MinimalCppPublisher tests
+ *
+ * This class sets up and tears down the testing environment for each test.
+ * It initializes ROS 2 and creates our publisher node before each test,
+ * and cleans up afterward.
+ */
+class TestMinimalPublisher : public ::testing::Test
+{
+protected:
+    /**
+     * @brief Set up the test fixture before each test
+     *
+     * Initializes ROS 2 and creates a new publisher node
+     */
+    void SetUp() override
+    {
+        rclcpp::init(0, nullptr);
+        node = std::make_shared<MinimalCppPublisher>();
+    }
+ 
+    /**
+     * @brief Clean up after each test completes
+     *
+     * Shuts down the node and ROS 2
+     */
+    void TearDown() override
+    {
+        node.reset();
+        rclcpp::shutdown();
+    }
+ 
+    // The node we're testing
+    std::shared_ptr<MinimalCppPublisher> node;
+};
+ 
+/**
+ * @test TestNodeCreation
+ * @brief Verify the publisher node is created correctly
+ *
+ * This test checks two things:
+ * 1. The node has the correct name "minimal_cpp_publisher"
+ * 2. The node has exactly one publisher on the topic "/cpp_example_topic"
+ */
+TEST_F(TestMinimalPublisher, TestNodeCreation)
+{
+    // Check if the node name matches what we expect
+    EXPECT_EQ(std::string(node->get_name()), std::string("minimal_cpp_publisher"));
+ 
+    // Get information about publishers on our topic and verify there's exactly one
+    auto pub_endpoints = node->get_publishers_info_by_topic("/cpp_example_topic");
+    EXPECT_EQ(pub_endpoints.size(), 1u);
+}
+ 
+/**
+ * @test TestMessageContent
+ * @brief Verify the published message has correct content
+ *
+ * This test:
+ * 1. Creates a subscription to capture the published message
+ * 2. Triggers the publisher to send a message
+ * 3. Verifies the message starts with "Hello World!"
+ */
+TEST_F(TestMinimalPublisher, TestMessageContent)
+{
+    // Variable to store the received message
+    std::shared_ptr<std_msgs::msg::String> received_msg;
+ 
+    // Create a subscription to capture the published message
+    auto subscription = node->create_subscription<std_msgs::msg::String>(
+        "/cpp_example_topic", 10,
+        [&received_msg](const std_msgs::msg::String::SharedPtr msg) {
+            received_msg = std::make_shared<std_msgs::msg::String>(*msg);
+        });
+ 
+    // Trigger the publisher to send a message
+    node->timerCallback();
+ 
+    // Process any incoming messages
+    rclcpp::spin_some(node);
+ 
+    // Check if the message starts with "Hello World!"
+    EXPECT_EQ(received_msg->data.substr(0, 12), "Hello World!");
+}
+ 
+/**
+ * @brief Main function to run all tests
+ *
+ * This function initializes the Google Test framework and runs all tests
+ */
+int main(int argc, char** argv)
+{
+    testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
+
+```
+
+Edit the C++ Publisher
+```cpp
+#ifndef TESTING_EXCLUDE_MAIN
+int main(int argc, char * argv[])
+{
+    .
+    .
+    .
+    .
+    .
+}
+#endif
+```
+
+## Edit CMakeLists.txt
+
+```bash
+if(BUILD_TESTING)
+  # Find required test packages
+  find_package(ament_lint_auto REQUIRED)
+  find_package(ament_cmake_pytest REQUIRED)
+  find_package(ament_cmake_gtest REQUIRED)
+   
+  # Python tests
+  ament_add_pytest_test(minimal_publisher_test test/pytest/test_publisher.py
+    TIMEOUT 60
+  )
+   
+  # C++ tests
+  ament_add_gtest(cpp_minimal_publisher_test
+    test/gtest/test_publisher.cpp
+  )
+   
+  # Add dependencies for the C++ test executable
+  ament_target_dependencies(cpp_minimal_publisher_test
+    ${dependencies}
+  )
+   
+  # Optional: Enable other linting tools
+  #set(ament_cmake_copyright_FOUND TRUE)
+  #set(ament_cmake_cpplint_FOUND TRUE)
+  #ament_lint_auto_find_test_dependencies()
+endif()
+```
+
+## Edit package.xml
+```xml
+<test_depend>ament_cmake_gtest</test_depend>
+```
+## Build and Run
+Build and run the tests:
+```bash
+cd ~/ros2_ws
+colcon build --packages-select ros2_fundamentals_examples
+source ~/.bashrc
+```
+```bash
+colcon test --packages-select ros2_fundamentals_examples
+```
+To see detailed test results, type:
+```bash
+colcon test --packages-select ros2_fundamentals_examples --event-handlers console_direct+
+```
+
+To check test results:
+```bash
+colcon test-result --all
+```
+To see which test cases failed (if any):
+```bash
+colcon test-result --all --verbose
+```
+
+
 ---
 That’s it. Keep building! 

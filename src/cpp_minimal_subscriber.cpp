@@ -18,11 +18,11 @@
  * @author Sunil Kumar
  * @date December 25, 2026
  */
- 
+
 #include "rclcpp/rclcpp.hpp" // ROS 2 C++ client library
 #include "std_msgs/msg/string.hpp" // Handle tring messages
 using std::placeholders::_1; // Placeholder for callback function argument
- 
+
 /**
  * @class MinimalCppSubscriber
  * @brief Defines a minimal ROS 2 subscriber node.
@@ -40,12 +40,12 @@ public:
      * Sets up a subscriber for 'std_msgs::msg::String' messages
      * on the "/cpp_example_topic" topic.
      */
-    MinimalCppSubscriber() : Node("minimal_cpp_subscriber")
-    {
+  MinimalCppSubscriber()
+  : Node("minimal_cpp_subscriber")
+  {
         // Create a subscriber object for listening to string messages on
         // with a queue size of 10.
-        subscriber_ = create_subscription<std_msgs::msg::String>
-        (
+    subscriber_ = create_subscription<std_msgs::msg::String>(
             "/cpp_example_topic",
             10,
             std::bind(
@@ -53,9 +53,9 @@ public:
                 this,
                 _1
             )
-        );
-    }
- 
+    );
+  }
+
     /**
      * @brief This function runs every time a message is received on the topic.
      *
@@ -65,18 +65,18 @@ public:
      * @param msg The string message received on the topic
      * @return void
      */
-    void topicCallback(const std_msgs::msg::String &msg) const
-    {
+  void topicCallback(const std_msgs::msg::String & msg) const
+  {
         // Write a message every time a new message is received on the topic.
-        RCLCPP_INFO_STREAM(get_logger(), "I heard: " << msg.data.c_str());
- 
-    }
- 
+    RCLCPP_INFO_STREAM(get_logger(), "I heard: " << msg.data.c_str());
+
+  }
+
 private:
     // Member variables.
-    rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscriber_;
+  rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscriber_;
 };
- 
+
 /**
  * @brief Main function.
  *
@@ -85,17 +85,17 @@ private:
  */
 int main(int argc, char * argv[])
 {
- 
+
   // Initialize ROS 2.
   rclcpp::init(argc, argv);
- 
+
   // Create an instance of the MinimalCppSubscriber node and keep it running.
   auto minimal_cpp_subscriber_node = std::make_shared<MinimalCppSubscriber>();
   rclcpp::spin(minimal_cpp_subscriber_node);
- 
+
   // Shutdown ROS 2 upon node termination.
   rclcpp::shutdown();
- 
+
   // End of program.
   return 0;
 }
